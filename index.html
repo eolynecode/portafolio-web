@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jorge — Desarrollador</title>
+  <meta name="description" content="Portafolio de Jorge, desarrollador. Proyectos, experiencia y contacto." />
+  <meta name="theme-color" content="#0a1628" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="logo"><span class="prompt-user">jorge</span><span class="muted">@</span>portafolio<span class="muted">:~$</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+      <nav id="nav" class="nav">
+        <a href="#terminal">./terminal</a>
+        <a href="#proyectos">./proyectos</a>
+        <a href="#sobre-mi">./sobre-mi</a>
+        <a href="#contacto">./contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="hero wrap">
+      <p class="comment reveal">// hola, mundo</p>
+      <h1 class="hero-title reveal">
+        Hola, soy <span class="accent">Jorge</span>.<br />
+        <span class="typed"></span><span class="caret" aria-hidden="true"></span>
+      </h1>
+      <p class="hero-lead reveal">
+        Desarrollador full stack. Construyo aplicaciones web rápidas, claras y fáciles de mantener,
+        desde la base de datos hasta el último detalle de la interfaz.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#proyectos" class="btn btn-primary">Ver proyectos <span aria-hidden="true">→</span></a>
+        <a href="#contacto" class="btn btn-ghost">Contactarme</a>
+      </div>
+      <dl class="hero-meta reveal">
+        <div><dt>ubicación</dt><dd>Chile</dd></div>
+        <div><dt>estudios</dt><dd>Ing. en Informática · INACAP</dd></div>
+        <div><dt>estado</dt><dd><span class="dot"></span>disponible para proyectos</dd></div>
+        <div><dt>stack</dt><dd>TypeScript · Python · SQL</dd></div>
+      </dl>
+    </section>
+
+    <!-- TERMINAL INTERACTIVA -->
+    <section id="terminal" class="wrap section">
+      <header class="section-head reveal">
+        <p class="comment">// 01. terminal</p>
+        <h2>Explora a tu manera</h2>
+        <p class="muted">Escribe <code>help</code> para ver los comandos, o haz clic en uno de abajo.</p>
+      </header>
+
+      <div class="term reveal" role="region" aria-label="Terminal interactiva">
+        <div class="term-bar">
+          <span class="term-dots"><i></i><i></i><i></i></span>
+          <span class="term-title">jorge@portafolio: ~</span>
+        </div>
+        <div class="term-body" id="term-body">
+          <div id="term-output" class="term-output" aria-live="polite"></div>
+          <form id="term-form" class="term-line" autocomplete="off">
+            <label for="term-input" class="term-prompt"><span class="prompt-user">jorge</span>@portafolio:~$</label>
+            <input id="term-input" class="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Comando" />
+          </form>
+        </div>
+        <div class="term-chips" aria-label="Comandos sugeridos">
+          <button type="button" data-cmd="whoami">whoami</button>
+          <button type="button" data-cmd="projects">projects</button>
+          <button type="button" data-cmd="skills">skills</button>
+          <button type="button" data-cmd="certs">certs</button>
+          <button type="button" data-cmd="contact">contact</button>
+          <button type="button" data-cmd="help">help</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="wrap section">
+      <header class="section-head reveal">
+        <p class="comment">// 02. proyectos</p>
+        <h2>Trabajo seleccionado</h2>
+        <p class="muted">Algunos proyectos donde resolví problemas reales.</p>
+      </header>
+      <div class="projects" id="projects-grid"></div>
+    </section>
+
+    <!-- SOBRE MI -->
+    <section id="sobre-mi" class="wrap section about">
+      <header class="section-head reveal">
+        <p class="comment">// 03. sobre-mi</p>
+        <h2>Quién soy</h2>
+      </header>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Me gusta entender el problema antes de escribir la primera línea de código.
+            Trabajo cerca de las personas que van a usar lo que construyo y prefiero
+            soluciones simples que se puedan mantener en el tiempo.
+          </p>
+          <p>
+            Estoy en octavo semestre de Ingeniería en Informática en INACAP.
+            Hoy me estoy enfocando en aplicaciones web con buen rendimiento,
+            backends ordenados y diseño de interfaces cuidadas.
+          </p>
+          <a class="link" href="#" data-cv>Descargar CV (PDF) <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="about-side reveal">
+          <h3 class="mono-label">experiencia</h3>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+      </div>
+
+      <div class="skills reveal">
+        <h3 class="mono-label">habilidades</h3>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+
+      <div class="certs reveal">
+        <h3 class="mono-label">certificaciones</h3>
+        <div class="certs-grid" id="certs-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="wrap section contact">
+      <header class="section-head reveal">
+        <p class="comment">// 04. contacto</p>
+        <h2>Hablemos</h2>
+        <p class="muted">¿Tienes un proyecto o una oportunidad? Escríbeme y te respondo pronto.</p>
+      </header>
+      <div class="contact-grid">
+        <form class="contact-form reveal" id="contact-form">
+          <label>nombre<input name="nombre" type="text" required /></label>
+          <label>email<input name="email" type="email" required /></label>
+          <label>mensaje<textarea name="mensaje" rows="5" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Enviar mensaje <span aria-hidden="true">→</span></button>
+          <p class="form-note muted" id="form-note" role="status"></p>
+        </form>
+        <ul class="contact-links reveal" id="contact-links"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="muted">© <span id="year"></span> Jorge</span>
+      <span class="muted mono">hecho a mano · sin plantillas</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
