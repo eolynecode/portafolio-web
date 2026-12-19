@@ -6,7 +6,8 @@
    ========================================================= */
 const DATA = {
   name: "Jorge",
-  role: "Desarrollador Full Stack",
+  role: "Desarrollador web",
+  cv: "", // ruta del PDF, por ejemplo "assets/cv-jorge.pdf". Vacío = el botón no se muestra.
   location: "Chile",
   studies: "Estudiante de Ingeniería en Informática, INACAP (8.º semestre)",
   typed: [
@@ -18,7 +19,7 @@ const DATA = {
     {
       year: "2026",
       title: "Rutinas",
-      badge: "📱 mobile-first",
+      badge: "Diseñada para celular",
       desc: "App web de entrenamiento: arma un plan semanal según tu objetivo, nivel, días y equipo, te guía paso a paso con temporizador, registra tus trotes con GPS y guarda tu progreso.",
       impact: "Se instala en el celular como app (PWA)",
       tags: ["JavaScript", "PWA", "Service Worker", "Geolocalización"],
@@ -42,28 +43,24 @@ const DATA = {
       url: "#",
     },
   ],
-  timeline: [
-    { when: "2025 — hoy", what: "Desarrollador Full Stack", where: "Freelance" },
-    { when: "2023 — 2025", what: "Tu cargo anterior", where: "Empresa o institución" },
+  education: [
     { when: "En curso · 8.º semestre", what: "Ingeniería en Informática", where: "INACAP" },
+    {
+      when: "2026 · 20 horas",
+      what: "AWS Academy Cloud Foundations",
+      where: "Amazon Web Services · AWS Academy",
+      links: [
+        { label: "Verificar en Credly ↗", href: "https://www.credly.com/go/F3VLp1YW" },
+        { label: "Ver certificado (PDF)", href: "assets/aws-cloud-foundations.pdf" },
+      ],
+    },
   ],
   skills: [
-    { group: "frontend", items: "HTML, CSS, JavaScript, TypeScript, React, Astro" },
-    { group: "backend", items: "Python, Django, Node.js, APIs REST" },
-    { group: "datos", items: "PostgreSQL, SQLite, modelado de datos" },
-    { group: "cloud", items: "AWS: EC2, S3, IAM, VPC, RDS (nivel fundamentos)" },
-    { group: "herramientas", items: "Git, GitHub, Figma, Vercel" },
-  ],
-  certs: [
-    {
-      name: "AWS Academy Cloud Foundations",
-      issuer: "Amazon Web Services · AWS Academy",
-      year: "2026",
-      hours: "20 horas",
-      image: "assets/aws-cloud-foundations.png",
-      verify: "https://www.credly.com/go/F3VLp1YW",
-      pdf: "assets/aws-cloud-foundations.pdf",
-    },
+    { group: "Frontend", items: "HTML, CSS, JavaScript, TypeScript, React, Astro" },
+    { group: "Backend", items: "Python, Django, Node.js, APIs REST" },
+    { group: "Bases de datos", items: "PostgreSQL, SQLite, modelado de datos" },
+    { group: "Nube", items: "AWS: EC2, S3, IAM, VPC, RDS (nivel fundamentos)" },
+    { group: "Herramientas", items: "Git, GitHub, Figma, Vercel" },
   ],
   contact: [
     { label: "Email", value: "jorge.dominguez.aravena@protonmail.com", href: "mailto:jorge.dominguez.aravena@protonmail.com" },
@@ -98,29 +95,24 @@ $("#projects-grid").innerHTML = DATA.projects
   )
   .join("");
 
-$("#timeline").innerHTML = DATA.timeline
-  .map((t) => `<li><div class="when">${esc(t.when)}</div><div class="what">${esc(t.what)}</div><div class="where">${esc(t.where)}</div></li>`)
+$("#timeline").innerHTML = DATA.education
+  .map(
+    (t) => `<li><div class="when">${esc(t.when)}</div><div class="what">${esc(t.what)}</div><div class="where">${esc(t.where)}</div>${
+      t.links ? `<div class="tl-links">${t.links.map((l) => `<a class="link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""
+    }</li>`
+  )
   .join("");
+
+if (DATA.cv) { const b = $("#cv-btn"); b.href = DATA.cv; b.hidden = false; }
+
+$("#profile-links").innerHTML =
+  DATA.contact
+    .filter((c) => c.href.startsWith("http"))
+    .map((c) => `<a class="btn btn-ghost btn-sm" href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.label)} ↗</a>`)
+    .join("") + (DATA.cv ? `<a class="btn btn-primary btn-sm" href="${esc(DATA.cv)}" download>CV (PDF) ↓</a>` : "");
 
 $("#skills-grid").innerHTML = DATA.skills
   .map((s) => `<div class="skill-group"><h4>${esc(s.group)}</h4><p>${esc(s.items)}</p></div>`)
-  .join("");
-
-$("#certs-grid").innerHTML = DATA.certs
-  .map(
-    (c) => `<article class="cert">
-      <img src="${esc(c.image)}" alt="Insignia ${esc(c.name)}" width="88" height="88" loading="lazy" />
-      <div>
-        <h4>${esc(c.name)}</h4>
-        <p class="muted">${esc(c.issuer)}</p>
-        <p class="cert-meta">${esc(c.year)} · ${esc(c.hours)}</p>
-        <div class="cert-links">
-          <a class="link" href="${esc(c.verify)}" target="_blank" rel="noopener">Verificar en Credly ↗</a>
-          <a class="link" href="${esc(c.pdf)}" target="_blank" rel="noopener">Ver certificado (PDF)</a>
-        </div>
-      </div>
-    </article>`
-  )
   .join("");
 
 $("#contact-links").innerHTML = DATA.contact
@@ -135,6 +127,8 @@ $("#year").textContent = new Date().getFullYear();
 /* ---------- efecto de escritura en el hero ---------- */
 (function typer() {
   const el = $(".typed");
+  $("#typed-static").textContent = DATA.typed[0];
+  $("#typed-ghosts").innerHTML = DATA.typed.map((t) => `<span>${esc(t)}</span>`).join("");
   if (reduceMotion) { el.textContent = DATA.typed[0]; return; }
   let w = 0, c = 0, deleting = false;
   function tick() {
@@ -179,10 +173,9 @@ const COMMANDS = {
       "  <b>whoami</b>     quién soy",
       "  <b>projects</b>   mis proyectos",
       "  <b>skills</b>     con qué trabajo",
-      "  <b>experience</b> mi trayectoria",
-      "  <b>certs</b>      mis certificaciones",
+      "  <b>education</b>  mi formación y certificaciones",
       "  <b>contact</b>    cómo hablar conmigo",
-      "  <b>goto</b> &lt;sección&gt;  ir a proyectos | sobre-mi | contacto",
+      "  <b>goto</b> &lt;sección&gt;  ir a sobre-mi | habilidades | proyectos | contacto",
       "  <b>clear</b>      limpiar la pantalla",
     ].join("\n"),
   whoami: () => `<b>${esc(DATA.name)}</b> — ${esc(DATA.role)} · ${esc(DATA.location)}\n${esc(DATA.studies)}\n\nMe gusta entender el problema antes de escribir código\ny construir cosas simples que duren.`,
@@ -190,23 +183,20 @@ const COMMANDS = {
     DATA.projects.map((p, i) => `<b>[${i + 1}]</b> ${esc(p.title)}${p.badge ? ` <span>(${esc(p.badge)})</span>` : ""}\n    ${esc(p.desc)}\n    <span>${p.tags.map(esc).join(" · ")}</span>${p.demo ? `\n    <a href="${esc(p.demo)}" target="_blank" rel="noopener">abrir app</a>` : ""}${p.code ? ` · <a href="${esc(p.code)}" target="_blank" rel="noopener">código</a>` : ""}`).join("\n") +
     `\n\nEscribe <b>goto proyectos</b> para verlos en detalle.`,
   skills: () => DATA.skills.map((s) => `<b>${esc(s.group.padEnd(13))}</b>${esc(s.items)}`).join("\n"),
-  experience: () => DATA.timeline.map((t) => `<b>${esc(t.when.padEnd(26))}</b>${esc(t.what)} @ ${esc(t.where)}`).join("\n"),
+  education: () => DATA.education.map((t) => `<b>${esc(t.what)}</b>\n  ${esc(t.where)} · ${esc(t.when)}${t.links ? `\n  <a href="${esc(t.links[0].href)}" target="_blank" rel="noopener">verificar</a>` : ""}`).join("\n"),
   contact: () => DATA.contact.map((c) => `<b>${esc(c.label.padEnd(10))}</b><a href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.value)}</a>`).join("\n"),
   goto: (arg) => {
-    const target = { proyectos: "#proyectos", projects: "#proyectos", "sobre-mi": "#sobre-mi", about: "#sobre-mi", contacto: "#contacto", contact: "#contacto" }[arg];
-    if (!target) return { err: "uso: goto proyectos | sobre-mi | contacto" };
+    const target = { proyectos: "#proyectos", projects: "#proyectos", "sobre-mi": "#sobre-mi", about: "#sobre-mi", habilidades: "#habilidades", skills: "#habilidades", contacto: "#contacto", contact: "#contacto" }[arg];
+    if (!target) return { err: "uso: goto sobre-mi | habilidades | proyectos | contacto" };
     setTimeout(() => $(target).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }), 250);
     return `Abriendo ${target.slice(1)}…`;
   },
-  certs: () =>
-    DATA.certs.map((c) => `<b>✔ ${esc(c.name)}</b>\n  ${esc(c.issuer)} · ${esc(c.year)} · ${esc(c.hours)}\n  <a href="${esc(c.verify)}" target="_blank" rel="noopener">verificar en Credly</a>`).join("\n"),
-  ls: () => "proyectos/  certificaciones/  sobre-mi.md  contacto.txt  cv.pdf",
-  sudo: () => ({ err: "Permiso denegado. Buen intento 😉" }),
+  ls: () => "sobre-mi.md  habilidades/  proyectos/  formacion/  contacto.txt",
   date: () => new Date().toLocaleString("es-CL"),
   echo: (arg, raw) => esc(raw),
   clear: () => { out.innerHTML = ""; return null; },
 };
-const ALIASES = { certificaciones: "certs", ayuda: "help", proyectos: "projects", habilidades: "skills", contacto: "contact", experiencia: "experience", cls: "clear" };
+const ALIASES = { certs: "education", formacion: "education", "formación": "education", experience: "education", experiencia: "education", ayuda: "help", proyectos: "projects", habilidades: "skills", contacto: "contact", cls: "clear" };
 
 function print(cls, html) {
   const div = document.createElement("div");
