@@ -66,7 +66,7 @@ const DATA = {
     },
   ],
   contact: [
-    { label: "Email", value: "jorgesnow57@proton.me", href: "mailto:jorgesnow57@proton.me" },
+    { label: "Email", value: "jorge.dominguez.aravena@protonmail.com", href: "mailto:jorge.dominguez.aravena@protonmail.com" },
     { label: "GitHub", value: "github.com/eolynecode", href: "https://github.com/eolynecode" },
     { label: "LinkedIn", value: "Jorge Domínguez Aravena", href: "https://www.linkedin.com/in/jorge-dominguez-aravena-35aa0a357" },
   ],

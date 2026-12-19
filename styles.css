@@ -249,6 +249,7 @@ code { color: var(--accent-2); background: var(--surface); padding: 0.1em 0.4em;
 }
 .contact-links a:hover { border-color: var(--accent); color: var(--accent); }
 .contact-links small { color: var(--muted); display: block; font-size: 12px; }
+.contact-links a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; }
