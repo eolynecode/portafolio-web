@@ -300,6 +300,7 @@ code { color: var(--accent-2); background: var(--surface); padding: 0.1em 0.4em;
   .nav.open { clip-path: inset(0 0 0 0); }
   .nav a { padding: 16px 24px; border-top: 1px solid var(--line); font-size: 14px; }
   .term-body { height: 320px; font-size: 13px; }
+  .logo { font-size: 17px; }
   /* 16px evita que iOS haga zoom al tocar un campo */
   .contact-form input, .contact-form textarea, .term-input { font-size: 16px; }
 }
