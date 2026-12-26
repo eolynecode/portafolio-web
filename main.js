@@ -28,6 +28,16 @@ const DATA = {
     },
     {
       year: "2026",
+      title: "Telemetría de riego",
+      badge: "Prototipo en equipo",
+      desc: "App web para agricultores que indica qué cuartel regar, cuándo y por cuántas horas, con calendario de riego y estado de los sensores de humedad. La demo usa datos simulados.",
+      impact: "Busca reducir las calicatas para revisar la humedad del suelo",
+      tags: ["JavaScript", "PWA", "Open-Meteo API"],
+      demo: "https://eolynecode.github.io/riego-web/",
+      code: "https://github.com/eolynecode/riego-web",
+    },
+    {
+      year: "2026",
       title: "Sistema de gestión hospitalaria",
       desc: "Plataforma para administrar pacientes, citas y fichas clínicas de un hospital regional.",
       impact: "Reemplazó planillas manuales por un flujo digital",

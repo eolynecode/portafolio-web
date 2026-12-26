@@ -179,7 +179,7 @@ code { color: var(--accent-2); background: var(--surface); padding: 0.1em 0.4em;
 .term-chips button:active { transform: scale(0.96); }
 
 /* ---------- proyectos ---------- */
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; }
 .project {
   position: relative; display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
